@@ -119,7 +119,7 @@ fieldset legend{font-weight:800;color:#455e70;padding-right:12px;font-size:1.3re
 .choices{display:grid;grid-template-columns:repeat(var(--choice-count,3),minmax(0,1fr));gap:clamp(8px,2vw,20px);align-items:center;max-width:620px;margin:auto}
 .choices.single{max-width:210px}.choices.double{max-width:420px}
 .card-choice{background:transparent;min-width:0;aspect-ratio:2/3;position:relative;perspective:900px;width:100%;border:0;padding:0;animation:arrive .28s ease-out both;animation-delay:var(--delay,0ms)}
-.card-choice:not(:disabled):hover{transform:translateY(-6px)}
+@media(hover:hover) and (pointer:fine){.card-choice:not(:disabled):hover{transform:translateY(-4px)}}
 .card-choice.is-selected{opacity:1}
 .card-choice.is-muted{opacity:.32}
 .flip-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .34s cubic-bezier(.2,.75,.3,1)}
@@ -239,7 +239,7 @@ dialog textarea{width:100%;border:1.5px solid #c7d8da;border-radius:12px;padding
 .batch-card .batch-label{font-size:.82rem;color:var(--accent);font-weight:700;line-height:1.5;overflow-wrap:anywhere}
 .batch-card .batch-text{font-weight:800;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.65;overflow-wrap:anywhere}
 .batch-card .batch-hint{display:block;border-top:1px dashed var(--edge);padding-top:10px;font-size:.8rem;color:var(--accent);font-weight:600}
-button.batch-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+@media(hover:hover) and (pointer:fine){button.batch-card:hover{border-color:var(--accent);transform:translateY(-2px)}}
 .batch-next{display:block;margin:20px auto 0;width:min(100%,320px)}
 #end-dialog{background:#fff9e9;border-color:#e4cfa8;text-align:center;padding:28px 24px}
 #end-dialog::backdrop{background:#40515e66}
@@ -334,13 +334,60 @@ html.modal-locked body{position:fixed;top:var(--locked-top);left:var(--locked-le
 #end-dialog{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 #end-dialog::backdrop{touch-action:none}
 
+/* V1.2.2 — give the cards a little more color and a physical paper edge. 
+   The original artwork, table background and home composition stay intact. */
+.card-back{
+  border:1.6px solid #789aae;
+  filter:saturate(1.38) contrast(1.06);
+  box-shadow:0 3px 0 #7393a174,0 6px 9px #3d596b35,0 12px 20px #3d596b22;
+}
+.card-preview{border-color:#8dadc2;box-shadow:0 3px 0 #7393a174,0 7px 14px #3d596b2e}
+.card-preview[data-deck=reader]{background:#f7dce5;border-color:#c28fa3}
+.card-preview[data-deck=text]{background:#d8eaf6;border-color:#8dadc2}
+.question-card{
+  --card-tint:#e4f1fa;--card-border:#8eafc6;--badge-fill:#d3e7f5;
+  box-shadow:0 4px 0 #91adbd5c,0 9px 17px #3d596b24;
+}
+.question-card[data-deck=reader]{
+  --card-tint:#fbe4ec;--card-border:#cb99aa;--badge-fill:#f5d7e1;
+  box-shadow:0 4px 0 #c692a36b,0 9px 17px #79556020;
+}
+.batch-card{
+  --tint:#e4f1fa;--edge:#8eafc6;
+  box-shadow:0 3px 0 #91adbd5c,0 7px 13px #3d596b20;
+}
+.batch-card[data-deck=reader]{
+  --tint:#fbe4ec;--edge:#cb99aa;
+  box-shadow:0 3px 0 #c692a36b,0 7px 13px #79556020;
+}
+
+/* More stable native scrolling: no sideways drift, no overscroll chaining,
+   no toolbar-height-induced relayout, and no fake/manual inertia. */
+html{overscroll-behavior:none;overflow-x:hidden;scroll-behavior:auto}
+@supports(overflow:clip){html:not(.modal-locked),html:not(.modal-locked) body{overflow-x:clip}}
+body{overscroll-behavior:none}
+#game{overflow-anchor:none;min-width:0}
+.play-area,.game-grid,.tray{min-width:0}
+.tray-list{overscroll-behavior:contain}
+@media (max-width:800px),(pointer:coarse){
+  /* svh is stable during browser address-bar changes, unlike dvh. */
+  body{min-height:100svh}
+  #game,#home{touch-action:pan-y pinch-zoom}
+  .card-choice,.batch-card,.question-card,.tray-header{touch-action:pan-y pinch-zoom}
+  .card-choice{animation:card-fade .19s ease-out both;animation-delay:var(--delay,0ms)}
+  .card-choice:not(:disabled):active,.batch-card:not(:disabled):active{transform:none}
+  .choices{padding-bottom:5px}
+  #end-dialog{max-height:calc(100svh - 24px)}
+}
+@keyframes card-fade{from{opacity:.4}to{opacity:1}}
+
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
     <button type="button" id="brand" class="brand" aria-label="閱讀提問機，回到首頁"><span class="brand-mark" aria-hidden="true"><i></i></span><span>閱讀提問機</span></button>
-    <span class="demo-label">V1.2.1 · 粉彩試用版</span>
+    <span class="demo-label">V1.2.2 · 粉彩試用版</span>
   </div>
   <p class="trial-banner">試用版，問題僅供參考，非最終修改審核的題目</p>
 </header>
@@ -3544,7 +3591,7 @@ let lockedScroll=null;
 function show(name,focusId){
   sections.forEach(id=>$(id).hidden=id!==name);
   document.body.dataset.screen=name;
-  window.scrollTo(0,0);
+  window.scrollTo({top:0,left:0,behavior:"instant"});
   if(focusId)$(focusId).focus({preventScroll:true});
   else $(name).querySelector("h1")?.focus({preventScroll:true});
 }
@@ -3601,11 +3648,22 @@ function updateTray(){
     const meta=document.createElement("span");meta.className="tray-item-meta";
     const category=document.createElement("span");category.textContent=q.deck==="reader"?"閱讀經驗":"文本 · "+q.level;
     meta.append(category);btn.append(main,meta);
-    btn.addEventListener("click",()=>{if(!choosing&&roundActive){openQuestion(q);$("question-view").scrollIntoView({behavior:motionOK()?"smooth":"auto",block:"start"});}});
+    btn.addEventListener("click",()=>{if(!choosing&&roundActive){openQuestion(q);}});
     list.append(btn);
   }
 }
 function motionOK(){return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;}
+// Only reposition when the beginning of the current table is off-screen.
+// Do not animate page movement or scroll on every tap.
+function keepTableVisible(){
+  const table=document.querySelector(".play-area");
+  const rect=table.getBoundingClientRect();
+  const viewportHeight=window.visualViewport?.height||window.innerHeight;
+  if(rect.top<8 || rect.top>viewportHeight-150){
+    const target=Math.max(0,window.scrollY+rect.top-12);
+    window.scrollTo({top:target,left:0,behavior:"instant"});
+  }
+}
 function setPlayView(name){
   $("draw-view").hidden=name!=="draw";
   $("batch-view").hidden=name!=="batch";
@@ -3645,6 +3703,7 @@ function newDeal(){
 function showDraw(){
   current=null;setPlayView("draw");progress();updateTray();
   $("draw-heading").focus({preventScroll:true});
+  keepTableVisible();
 }
 function pick(indexes){
   if(choosing||!roundActive||activeBatch.length||!indexes.length||indexes.some(i=>!choices[i]||selectedIds.has(choices[i].id)))return;
@@ -3683,6 +3742,7 @@ function openBatch(){
   $("batch-next").textContent=nextLabel();
   progress();updateTray();
   $("batch-heading").focus({preventScroll:true});
+  keepTableVisible();
 }
 function openQuestion(q){
   current=q;setPlayView("detail");
@@ -3695,6 +3755,7 @@ function openQuestion(q){
   $("aux-source").textContent=q.auxSource==="trial"?"舊版題庫輔助內容 · 非最終審核":q.auxSource==="missing"?"舊版文本題庫未提供輔助內容":q.auxSource==="demo"?"示範輔助內容 · 未經專家審核":q.auxSource==="reviewed"?"人工審核輔助內容":q.auxSource==="generated"?"系統預先產生 · 未經專家審核":"輔助內容來源未標示";
   $("next").textContent=activeBatch.length>1?"返回本輪問題":!activeBatch.length?"返回抽牌":activeBatch[0].id!==q.id?"返回本輪問題":nextLabel();
   flipped=false;syncFace(false);progress();updateTray();$("question-text").focus({preventScroll:true});
+  keepTableVisible();
 }
 function syncFace(animate=true){
   $("question-front").hidden=flipped;$("question-back").hidden=!flipped;
@@ -3709,7 +3770,7 @@ function advance(){
   if(choosing||!roundActive)return;
   if(endOutcome()){finishRound();return;}
   newDeal();
-  $("game-title").scrollIntoView({block:"start"});
+
 }
 function detailNext(){
   if(!roundActive||choosing)return;
@@ -3739,8 +3800,8 @@ function lockBackground(){
   if(lockedScroll)return;
   const root=document.documentElement;
   lockedScroll={x:window.scrollX,y:window.scrollY};
-  root.style.setProperty("--locked-top",`-${lockedScroll.y}px`);
-  root.style.setProperty("--locked-left",`-${lockedScroll.x}px`);
+  root.style.setProperty("--locked-top",`${-lockedScroll.y}px`);
+  root.style.setProperty("--locked-left",`${-lockedScroll.x}px`);
   root.style.setProperty("--locked-width",`${root.clientWidth}px`);
   root.classList.add("modal-locked");
 }
