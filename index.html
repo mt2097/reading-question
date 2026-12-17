@@ -3820,7 +3820,7 @@ function renderEndQuote(){
   $("quote-years").textContent="（"+q.years+"）";
   $("quote-foreign-name").hidden=!q.foreignName;
   $("quote-foreign-name").textContent=q.foreignName;
-  $("quote-source").textContent=q.work+" · 出處";
+  $("quote-source").textContent=q.work;
 }
 // Freeze the background in place, including on mobile browsers where
 // overflow:hidden alone may still allow the body to scroll.
