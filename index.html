@@ -49,7 +49,7 @@ button:not(:disabled):active{transform:translateY(2px)}
 .brand-mark i:before,.brand-mark i:after{content:"";position:absolute;top:1px;width:12px;height:17px;background:var(--white);border:1.7px solid #718895}
 .brand-mark i:before{left:0;border-radius:4px 2px 3px 5px;transform:skewY(10deg)}
 .brand-mark i:after{right:0;background:#fbe6ec;border-radius:2px 4px 5px 3px;transform:skewY(-10deg)}
-.demo-label{font-size:.82rem;color:var(--muted);white-space:nowrap}
+.version-label{font-size:.82rem;color:var(--muted);white-space:nowrap}
 main{flex:1}
 .layout{width:min(1180px,100%);margin:auto;padding:42px 28px 52px}
 .home{min-height:calc(100dvh - 142px);display:grid;grid-template-columns:1.06fr .94fr;gap:3rem;align-items:center;padding-top:50px;padding-bottom:56px}
@@ -137,6 +137,8 @@ fieldset legend{font-weight:800;color:#455e70;padding-right:12px;font-size:1.3re
 .question-card[data-deck=reader]{--card-tint:#fff0f3;--card-border:#d9b4c1;--badge-fill:var(--rose);box-shadow:0 4px 0 #d6b2bd44}
 .question-card{cursor:pointer;min-height:280px;display:grid;align-items:stretch}
 .question-card.flipping{animation:questionflip .34s ease-out}
+.question-card[data-has-support="false"]{cursor:default}
+.question-controls #flip[hidden]+#next{grid-column:1 / -1}
 .question-face{padding:26px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:19px;min-width:0;text-align:center}
 .ornament-title{width:39px;height:39px;display:grid;place-items:center;background:var(--badge-fill,var(--yellow));color:#7194aa;border-radius:14px;font-size:1.5rem;line-height:1}
 [data-deck=reader] .ornament-title{color:#b77e92}
@@ -144,11 +146,9 @@ fieldset legend{font-weight:800;color:#455e70;padding-right:12px;font-size:1.3re
 #question-front{min-height:292px}
 .card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding-top:10px;margin-top:auto;border-top:1px dashed var(--card-border);font-size:.78rem;color:#647682}
 #question-back{align-items:stretch;text-align:left;padding:24px 32px;gap:13px}
-#question-back .ornament-title{margin:auto}
-#question-back>div:not(.ornament-title){background:#ffffffb0;border-radius:12px;padding:12px 14px}
+#question-back .support-panel{background:#ffffffb0;border-radius:12px;padding:20px 18px;overflow-wrap:anywhere}
 #question-back h3{color:#4c7083;margin-bottom:5px}
-#question-back p{font-size:1rem;line-height:1.7}
-#question-back small{font-size:.82rem;color:#657885}
+#question-back p{font-size:clamp(1.08rem,2.25vw,1.3rem);line-height:1.7}
 @keyframes questionflip{0%{transform:perspective(950px) rotateY(-80deg);opacity:.55}100%{transform:perspective(950px) rotateY(0)}}
 .question-controls{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin-top:15px}
 .question-controls button{flex:1;min-width:max-content;padding-inline:12px}
@@ -185,7 +185,7 @@ dialog textarea{width:100%;border:1.5px solid #c7d8da;border-radius:12px;padding
   .tray-list{max-height:420px;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:540px){
-  .topbar-inner{padding:11px 14px}.brand{font-size:1.07rem;gap:7px}.brand-mark{height:34px;width:34px;border-radius:12px}.demo-label{font-size:.72rem;white-space:normal;text-align:right}
+  .topbar-inner{padding:11px 14px}.brand{font-size:1.07rem;gap:7px}.brand-mark{height:34px;width:34px;border-radius:12px}.version-label{font-size:.72rem;white-space:normal;text-align:right}
   .layout{padding:23px 13px 32px}
   .home{display:flex;flex-direction:column;align-items:stretch;gap:18px;text-align:center;padding-top:25px}
   .home-art{order:1}.welcome{order:2;padding:0 7px}
@@ -217,7 +217,7 @@ dialog textarea{width:100%;border:1.5px solid #c7d8da;border-radius:12px;padding
   .question-controls #next{grid-column:auto}
   .applicability{font-size:.81rem}.tray{padding:16px;border-radius:18px}.tray-list{grid-template-columns:1fr;max-height:370px}
 }
-@media(max-width:360px){.brand{font-size:1rem;letter-spacing:0}.demo-label{font-size:.64rem}.ratio-display span{font-size:.73rem}.question-controls{grid-template-columns:1fr}.question-controls #next{grid-column:auto}}
+@media(max-width:360px){.brand{font-size:1rem;letter-spacing:0}.version-label{font-size:.64rem}.ratio-display span{font-size:.73rem}.question-controls{grid-template-columns:1fr}.question-controls #next{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 /* V1.1: session length and open-table mode. Home appearance is unchanged. */
@@ -300,8 +300,8 @@ dialog textarea{width:100%;border:1.5px solid #c7d8da;border-radius:12px;padding
 }
 
 /* Trial bank notice appears on every main screen and uses the original pastel palette. */
-.trial-banner{margin:0;background:#f9efce;border-top:1px solid #f1e5bf;text-align:center;padding:6px 14px;color:#69593a;font-size:.83rem;font-weight:650;line-height:1.5}
-@media(max-width:540px){.trial-banner{font-size:.76rem;padding:5px 10px}.demo-label{white-space:normal}}
+.reminder-banner{margin:0;background:#f9efce;border-top:1px solid #f1e5bf;text-align:center;padding:6px 14px;color:#69593a;font-size:.83rem;font-weight:650;line-height:1.5}
+@media(max-width:540px){.reminder-banner{font-size:.76rem;padding:5px 10px}.version-label{white-space:normal}}
 
 /* V1.2.1: Keep the live table dominant and fold the review pile below. */
 .game-grid{grid-template-columns:minmax(0,1fr);max-width:960px;margin-inline:auto;gap:16px}
@@ -412,9 +412,9 @@ body{overscroll-behavior:none}
 <header class="topbar">
   <div class="topbar-inner">
     <button type="button" id="brand" class="brand" aria-label="閱讀提問機，回到首頁"><span class="brand-mark" aria-hidden="true"><i></i></span><span>閱讀提問機</span></button>
-    <span class="demo-label">V1.2.3 · 粉彩試用版</span>
+    <span class="version-label">1.2.5</span>
   </div>
-  <p class="trial-banner">試用版，問題僅供參考，非最終修改審核的題目</p>
+  <p class="reminder-banner">每個問題未必適用於所有文本，歡迎依閱讀內容自行解讀、調整問法或跳過題目喔！</p>
 </header>
 <main id="main">
   <section id="home" class="home layout">
@@ -423,7 +423,6 @@ body{overscroll-behavior:none}
       <h1 tabindex="-1">從一張牌，<br>開始<span class="highlight">閱讀對話</span>。</h1>
       <p class="intro">親子共讀、讀書會，或一個人的閱讀時光。選擇討論方向，抽出問題，讓文字與想法相遇。</p>
       <button type="button" id="start" class="primary large">開始新的一局</button>
-      <p class="subtle">目前使用舊版候選題庫，供實際試玩與壓力測試。</p>
     </div>
     <div class="home-art" aria-hidden="true"><div class="hero-mat"><div class="hero-card stacked-left"></div><div class="hero-card stacked-right"></div><div class="hero-card hero-front"></div></div></div>
   </section>
@@ -454,7 +453,7 @@ body{overscroll-behavior:none}
         <legend>討論輪數</legend>
         <div class="segments round-segments">
           <label><input type="radio" name="rounds" value="5"><span>5 輪</span></label>
-          <label><input type="radio" name="rounds" value="10"><span>10 輪</span></label>
+          <label><input type="radio" name="rounds" value="7"><span>7 輪</span></label>
           <label><input type="radio" name="rounds" value="0" checked><span>不限輪數</span></label>
         </div>
       </fieldset>
@@ -480,7 +479,7 @@ body{overscroll-behavior:none}
           <div class="question-toolbar batch-toolbar"><h2 id="batch-heading" tabindex="-1">自由分享</h2></div>
           <p class="batch-intro">每個人都可以選擇自己想分享的一題或多題。</p>
           <div id="batch-cards" class="batch-cards"></div>
-          <p class="applicability">點擊卡片可以查看提示；題目不適用時，也可以自由調整問法或跳過。</p>
+          <p class="applicability">點擊卡片可以查看完整題目與可用的主持人提示或延伸追問；題目也可以自由調整問法或跳過。</p>
           <button id="batch-next" class="next-button batch-next" type="button">下一輪抽牌</button>
         </div>
         <div id="question-view" hidden>
@@ -492,10 +491,7 @@ body{overscroll-behavior:none}
               <div class="card-bottom"><span id="question-source"></span><span id="question-number"></span></div>
             </div>
             <div id="question-back" class="question-face" hidden>
-              <span class="ornament-title" aria-hidden="true">✦</span>
-              <div><h3>延伸追問</h3><p id="follow-up"></p></div>
-              <div><h3>主持人提示</h3><p id="host-tip"></p></div>
-              <small id="aux-source"></small>
+              <div class="support-panel"><h3 id="support-title"></h3><p id="support-text"></p></div>
             </div>
           </article>
           <div class="question-controls">
@@ -545,11 +541,9 @@ body{overscroll-behavior:none}
     "textTypes": [
       "story"
     ],
-    "question": "故事中出現了哪些主要人物？他們各自扮演什麼角色？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "故事中出現了哪些主要人物？",
+    "hostTip": "主角不一定只有一個，可能同時有好幾位。",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T002",
@@ -559,39 +553,33 @@ body{overscroll-behavior:none}
     "textTypes": [
       "story"
     ],
-    "question": "故事發生在什麼時間、地點？文中描述了哪些重要的環境或場景？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "故事發生在什麼時間 (時期)、什麼地點？",
+    "hostTip": "也有可能沒有交代時間、地點，如果沒有就跳過。",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T003",
     "deck": "text",
-    "category": "提取訊息",
-    "level": "提取訊息",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
     "textTypes": [
       "story"
     ],
-    "question": "故事一開始，人物正面臨什麼情況？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "故事中，需要被解決的問題是什麼？問題只有一個嗎？哪個問題比較迫切？",
+    "hostTip": "問題可能不只一個，也可能隨著情節推展變化。",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T004",
     "deck": "text",
-    "category": "提取訊息",
-    "level": "提取訊息",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
     "textTypes": [
       "story"
     ],
-    "question": "文中發生了哪些重要事件？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "故事中，哪個場景、環境是你覺得最重要的？為什麼？",
+    "hostTip": "也許是影響主角、情節最多的某個場景或環境",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T005",
@@ -602,10 +590,8 @@ body{overscroll-behavior:none}
       "story"
     ],
     "question": "故事中的事件是按照什麼順序發生的？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "hostTip": "可以用\"首先/ 接著/ 然後/ 結果\"來組織順序",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T006",
@@ -615,11 +601,9 @@ body{overscroll-behavior:none}
     "textTypes": [
       "story"
     ],
-    "question": "故事中的主要人物想完成什麼事情，或希望達成什麼目標？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "故事中的主要人物想完成什麼目標？",
+    "hostTip": "先找角色最想做的事。",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T007",
@@ -629,67 +613,57 @@ body{overscroll-behavior:none}
     "textTypes": [
       "story"
     ],
-    "question": "為了達成目標，人物做了哪些事情？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "為了達成目標，這個(些)人做了哪些事情？",
+    "hostTip": "這些事情與目標是相關的嗎?",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T008",
     "deck": "text",
-    "category": "提取訊息",
-    "level": "提取訊息",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
     "textTypes": [
       "story"
     ],
-    "question": "文中直接描述了哪些人物的外貌、個性、習慣或特徵？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "你最喜歡或討厭哪一個角色？理由是什麼？",
+    "hostTip": "沒有特別喜惡的話，挑一個讓你有點在意的人也可以。",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T009",
     "deck": "text",
-    "category": "提取訊息",
-    "level": "提取訊息",
+    "category": "推論訊息",
+    "level": "推論訊息",
     "textTypes": [
       "exposition"
     ],
-    "question": "文章的標題與副標題，分別告訴了我們什麼？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "文章的標題與副標題之間的關係是什麼？(互相補充/ 新的重點)",
+    "hostTip": "沒有副標題的話，也可以試著幫文章分段，下標題。",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T010",
     "deck": "text",
-    "category": "提取訊息",
-    "level": "提取訊息",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
     "textTypes": [
       "exposition"
     ],
     "question": "這篇文章主要在介紹什麼主題或事情？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T011",
     "deck": "text",
-    "category": "提取訊息",
-    "level": "提取訊息",
+    "category": "推論訊息",
+    "level": "推論訊息",
     "textTypes": [
       "exposition"
     ],
-    "question": "你選擇的這個段落，主要在說明什麼？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "選擇一個你覺得最重要的段落。這個段落主要在說明什麼？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T012",
@@ -699,11 +673,9 @@ body{overscroll-behavior:none}
     "textTypes": [
       "exposition"
     ],
-    "question": "文中列出了哪些方法、步驟或處理方式？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "文中列出了哪些方法與步驟、事件順序、重要程度或處理方式？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T013",
@@ -713,11 +685,9 @@ body{overscroll-behavior:none}
     "textTypes": [
       "exposition"
     ],
-    "question": "作者如何解釋文中出現的重要名詞或概念？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "文中出現了哪些重要名詞或概念？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T014",
@@ -727,11 +697,9 @@ body{overscroll-behavior:none}
     "textTypes": [
       "exposition"
     ],
-    "question": "文中提到了哪些具體的數據、時間、地點或事實？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "文中使用了哪些具體的數據、特性、時間、地點或事實來說明主題？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T015",
@@ -742,10 +710,8 @@ body{overscroll-behavior:none}
       "exposition"
     ],
     "question": "作者使用了哪些例子來說明這個主題？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T016",
@@ -755,11 +721,9 @@ body{overscroll-behavior:none}
     "textTypes": [
       "exposition"
     ],
-    "question": "文中明確提到了哪些問題、原因或解決方法？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "作者在文中提到了哪些需要解決或思考的問題？",
+    "hostTip": "這篇文章有解決方案嗎?",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T017",
@@ -769,26 +733,22 @@ body{overscroll-behavior:none}
     "textTypes": [
       "exposition"
     ],
-    "question": "作者在文章最後提出了什麼結論或結果？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "作者提出了什麼立場觀點、解決方式、結論或結果？",
+    "hostTip": "如果還沒讀完，可以找一段末尾的小結。",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T018",
     "deck": "text",
-    "category": "提取訊息",
-    "level": "提取訊息",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
     "textTypes": [
       "story",
       "exposition"
     ],
-    "question": "作者在文章中提出了什麼問題，或想討論什麼事情？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "請幫整個故事/文章選出1~3個關鍵字詞(也可以自己創造)",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T019",
@@ -799,11 +759,9 @@ body{overscroll-behavior:none}
       "story",
       "exposition"
     ],
-    "question": "文中明確表達了哪些重要想法或觀點？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "作者提出了哪些理由來支持自己的想法觀點？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T020",
@@ -814,11 +772,9 @@ body{overscroll-behavior:none}
       "story",
       "exposition"
     ],
-    "question": "作者提出了哪些理由來支持自己的說法？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "文中有哪些重要詞語或概念？作者用什麼方式來解釋？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T021",
@@ -829,11 +785,9 @@ body{overscroll-behavior:none}
       "story",
       "exposition"
     ],
-    "question": "文中有哪些重要詞語或概念？作者是怎麼解釋的？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "哪一句話最直接地說明了這個段落的重點？",
+    "hostTip": "大家先共讀一小段。若找不到現成的主題句，可以直接說這段沒有明講。",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T022",
@@ -844,100 +798,81 @@ body{overscroll-behavior:none}
       "story",
       "exposition"
     ],
-    "question": "哪一句話最直接地說明了這個段落的重點？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "哪些詞語或句子在文中特別重要，或是反覆出現？",
+    "hostTip": "重要的詞語或句子有助於結論、主題、情節的推進。",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T023",
-    "deck": "text",
-    "category": "提取訊息",
-    "level": "提取訊息",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "文中使用了哪些具體事例或證據來支持主要內容？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T024",
-    "deck": "text",
-    "category": "提取訊息",
-    "level": "提取訊息",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "哪些詞語或句子在文中特別重要，或是反覆出現？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T025",
-    "deck": "text",
-    "category": "提取訊息",
-    "level": "提取訊息",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "作者明確提醒讀者應該注意什麼事情？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T026",
-    "deck": "text",
-    "category": "提取訊息",
-    "level": "提取訊息",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "如果要找到與某個問題有關的資訊，你認為文中哪個地方最值得注意？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T027",
-    "deck": "text",
-    "category": "提取訊息",
-    "level": "提取訊息",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "讀到最後，作者明確告訴了我們什麼結果或訊息？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T028",
     "deck": "text",
     "category": "推論訊息",
     "level": "推論訊息",
     "textTypes": [
       "story"
     ],
-    "question": "根據故事內容，為什麼會發生這件事情？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "故事中，你認為最重要或印象深刻的事件是哪件事？這件事情發生的原因是什麼？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T024",
+    "deck": "text",
+    "category": "推論訊息",
+    "level": "推論訊息",
+    "textTypes": [
+      "story"
+    ],
+    "question": "故事中的哪個重要事件，影響了主角，或甚至整個結局？",
+    "hostTip": "沒讀到結局，也可以猜猜結局是什麼。",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T025",
+    "deck": "text",
+    "category": "推論訊息",
+    "level": "推論訊息",
+    "textTypes": [
+      "story"
+    ],
+    "question": "閱讀過程中，你有猜到結局嗎？線索在哪裡？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T026",
+    "deck": "text",
+    "category": "推論訊息",
+    "level": "推論訊息",
+    "textTypes": [
+      "story"
+    ],
+    "question": "找出幾個有興趣的角色，從他們的對話與互動中，你覺得角色之間的關係如何？",
+    "hostTip": "角色之間如何看待對方？",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T027",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "story"
+    ],
+    "question": "找一個喜歡的角色，在故事中，他/她有改變嗎？是受到哪些事情影響改變了他/她？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T028",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "story"
+    ],
+    "question": "哪些關鍵的人事物，影響主角最多？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T029",
@@ -945,41 +880,36 @@ body{overscroll-behavior:none}
     "category": "推論訊息",
     "level": "推論訊息",
     "textTypes": [
-      "story"
+      "exposition"
     ],
-    "question": "某個重要事件發生後，帶來了什麼影響或結果？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "那些現象或事件，跟結局(或某件重要的事件)有因果關係？",
+    "hostTip": "不一定要討論結局，可以討論某個章節段落中有興趣的事件",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T030",
     "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
+    "category": "比較評估",
+    "level": "比較評估",
     "textTypes": [
-      "story"
+      "story",
+      "exposition"
     ],
-    "question": "從人物的行動來看，你覺得他為什麼會這麼做？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "你喜歡作者安排段落章節，說故事的方式嗎？為什麼？",
+    "hostTip": "閱讀的順暢程度，情節的發展順序合不合你的胃口?",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T031",
     "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
+    "category": "比較評估",
+    "level": "比較評估",
     "textTypes": [
-      "story"
+      "exposition"
     ],
-    "question": "故事中的哪些線索，讓你猜到接下來可能會發生什麼事情？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "有沒有哪個問題或是需要解決的事情是不了了之的？你覺得是為什麼？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T032",
@@ -987,405 +917,140 @@ body{overscroll-behavior:none}
     "category": "推論訊息",
     "level": "推論訊息",
     "textTypes": [
-      "story"
+      "story",
+      "exposition"
     ],
-    "question": "從人物之間的對話與互動，可以推測他們有什麼關係？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "文中先後提到了好幾件事情，這些事情有沒有共同的特質？",
+    "hostTip": "例如: 都在證明主角的好與壞的一面、都在支持作者對於問題的假設",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T033",
     "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
+    "category": "比較評估",
+    "level": "比較評估",
     "textTypes": [
-      "story"
+      "story",
+      "exposition"
     ],
-    "question": "從某個人物對另一個人的態度或行動，可以看出他們之間可能發生過什麼事情？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "觀察一下文章或故事中的代名詞:「他」、「她」、「它」或「他們」，有沒有什麼特殊之處？",
+    "hostTip": "代名詞的使用，可能反映出作者對於某項議題或族群的想法: 例如作者只使用「她」這個代名詞，或是某些角色都用名字表示、某些角色都只用代名詞帶過",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T034",
     "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
+    "category": "比較評估",
+    "level": "比較評估",
     "textTypes": [
-      "story"
+      "story",
+      "exposition"
     ],
-    "question": "文中某個人物的改變，可能是受到哪些事情影響？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "作者想表達的主題、立場或觀點，你可以從哪些文字線索推測出來？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T035",
     "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
     "textTypes": [
-      "story"
+      "story",
+      "exposition"
     ],
-    "question": "如果故事中沒有發生某個關鍵事件，後面的發展可能會有什麼不同？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "哪一個段落或文字，讓你理解了整個故事/ 文章？",
+    "hostTip": "或者從哪裡開始覺得無聊，或者從哪裡開始看不懂。",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T036",
     "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
     "textTypes": [
+      "story",
       "exposition"
     ],
-    "question": "作者列出了好幾個例子，這些例子共同想告訴我們什麼？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "作者有沒有「沒有寫出來，但其實想說給讀者聽」的事？從哪些段落或句子可以看得出來？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T037",
     "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
     "textTypes": [
+      "story",
       "exposition"
     ],
-    "question": "在作者提出一連串理由之後，你可以推測出什麼重點或結論？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "如果文中提到的客觀條件、環境改變了，你認為後續可能會產生什麼不同結果？",
+    "hostTip": "比方說: 故事裡原本是下著大雨，但如果沒有下的話會怎樣? 故事裡的主角原本沒有做某件事情，但假如他有做的話會怎樣?",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T038",
     "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
     "textTypes": [
-      "exposition"
+      "story"
     ],
-    "question": "文中提到的兩個現象或事件，可能有什麼因果關係？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "如果要把整個故事推薦給沒讀過的人聽，你會怎麼介紹？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T039",
     "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
     "textTypes": [
-      "exposition"
+      "story"
     ],
-    "question": "前後兩個段落之間，可能存在什麼關聯？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "你認為這個故事主要想傳達什麼？(請濃縮在10句話內)",
+    "hostTip": "不用急著回答，可以先寫下來",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T040",
     "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
     "textTypes": [
-      "exposition"
+      "story"
     ],
-    "question": "文章中描述了某個問題，但沒有直接說明原因。你認為可能是什麼原因？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "除了主要故事情節與作者要傳達的思考之外，你覺得這個故事還有沒有其他值得思考的主題？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T041",
     "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
     "textTypes": [
-      "exposition"
+      "story"
     ],
-    "question": "如果文章按照某個步驟或時間順序介紹事情，從這些內容可以推測出什麼發展過程？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "如果把故事分成幾個重要段落，交給你重新安排，你會怎麼安排這些段落？",
+    "hostTip": "可以跟作者一樣，也可以不一樣",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T042",
     "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
     "textTypes": [
       "exposition"
     ],
-    "question": "作者提到的幾項資訊放在一起看，可能想讓我們理解什麼事情？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "請先用一句話說明這篇文章的結論，並說明支持結論的例證或原因。",
+    "hostTip": "練習先講結論，再說明支持理由的陳述方式",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T043",
-    "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
-    "textTypes": [
-      "exposition"
-    ],
-    "question": "文中兩個看似不同的觀點或現象，可能存在什麼沒有直接說明的關聯？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T044",
-    "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "文中先後提到了好幾件事情，綜合起來，你認為最重要的重點是什麼？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T045",
-    "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "如果把不同段落的內容放在一起看，你可以發現哪些共同的訊息？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T046",
-    "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "文中出現的「他」、「她」、「它」或「他們」，分別指的是誰或什麼？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T047",
-    "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "文中提到的「這件事」、「這種情況」或「上述內容」，具體指的是什麼？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T048",
-    "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "作者沒有直接說明某件事情，你可以從哪些文字線索推測出來？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T049",
-    "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "前面段落提到的某項資訊，如何幫助你理解後面的內容？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T050",
-    "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "文中有沒有哪個細節，暗示了某件事情可能會發生？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T051",
-    "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "如果把文章中分散的幾項資訊連結起來，你可以推測出什麼沒有直接寫出的事情？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T052",
-    "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "文中不同事件或觀點之間，可能存在什麼共同關係？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T053",
-    "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "如果文中提到的某個條件改變了，你認為後續可能會產生什麼不同結果？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T054",
-    "deck": "text",
-    "category": "推論訊息",
-    "level": "推論訊息",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "你是從文中的哪些線索，推測出作者沒有直接告訴我們的事情？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T055",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story"
-    ],
-    "question": "如果要把整個故事說給沒讀過的人聽，你會怎麼介紹？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T056",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story"
-    ],
-    "question": "你認為這個故事主要想傳達什麼？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T057",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story"
-    ],
-    "question": "除了主要故事情節之外，你覺得這個故事還有沒有其他值得思考的主題？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T058",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story"
-    ],
-    "question": "如果把故事分成幾個重要段落，你會怎麼整理各段的內容？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T059",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "exposition"
-    ],
-    "question": "如果要用自己的話向別人介紹這篇文章，你會怎麼整理它的主要內容？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T060",
     "deck": "text",
     "category": "詮釋整合",
     "level": "詮釋整合",
@@ -1393,13 +1058,11 @@ body{overscroll-behavior:none}
       "exposition"
     ],
     "question": "你認為這篇文章最想讓讀者理解的核心觀念是什麼？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
-    "id": "T061",
+    "id": "T044",
     "deck": "text",
     "category": "詮釋整合",
     "level": "詮釋整合",
@@ -1407,10 +1070,203 @@ body{overscroll-behavior:none}
       "exposition"
     ],
     "question": "各個段落分別扮演什麼角色？它們如何共同組成整篇文章？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "hostTip": "重要結構: 提出問題/ 建立假設/ 設計驗證方法或找尋實例/ 檢視結果是否支持假設/ 說明結論並思考結論造成的影響",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T045",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "story",
+      "exposition"
+    ],
+    "question": "如果只能留下1項最重要的資訊，你會選擇哪1項？為什麼？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T046",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "story"
+    ],
+    "question": "從人物的言行與選擇來看，你認為他是一個怎麼樣的人？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T047",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "story"
+    ],
+    "question": "人物做出某個決定時，可能在意的是什麼事情？他的取捨是什麼？",
+    "hostTip": "可以只討論某個情節或段落",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T048",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "story"
+    ],
+    "question": "故事中的人物，在故事中扮演什麼重要角色？如果少了他，會有什麼不同？",
+    "hostTip": "不一定要是主角，可以選擇某位角色討論",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T049",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "story"
+    ],
+    "question": "故事中的人物與一開始相比，有沒有什麼改變？你怎麼看待這個變化？",
+    "hostTip": "不一定要是主角，可以選擇某位角色討論",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T050",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "story"
+    ],
+    "question": "從人物當時的處境來看，你能理解他為什麼會做出這樣的選擇嗎？",
+    "hostTip": "針對某個情節進行討論",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T051",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "story"
+    ],
+    "question": "你覺得這個人物最值得注意的特質是什麼？哪些情節讓你這麼認為？",
+    "hostTip": "不一定要是主角，可以選擇某位角色討論",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T052",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "story"
+    ],
+    "question": "故事中不同人物面對同一件事情時，有什麼不同的反應或做法？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T053",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "exposition"
+    ],
+    "question": "作者介紹的數種方法、觀點或現象，有哪些相同與不同之處？",
+    "hostTip": "如果只有一個方法、觀點或現象，也可以跟自己目前的做法、觀點與現象做比較",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T054",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "exposition"
+    ],
+    "question": "這篇文章主要是用什麼方式介紹主題？是直接說明、比較不同事物、解釋因果、解決問題，還是按照時間或步驟來介紹？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T056",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "exposition"
+    ],
+    "question": "作者為什麼要按照這樣的順序介紹內容？這樣安排有什麼好處？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T057",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "story",
+      "exposition"
+    ],
+    "question": "文中提到的數個觀點、事件或概念，有哪些相似與不同的地方？",
+    "hostTip": "如果只有一個方法、觀點或現象，也可以跟自己目前的做法、觀點與現象做比較",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T058",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "story",
+      "exposition"
+    ],
+    "question": "文章中的哪些細節可以連結在一起，讓你對整個主題有更完整的理解？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T059",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "story"
+    ],
+    "question": "這個故事帶給你什麼樣的感受？哪些情節、用詞或描述讓你有這種感覺？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T060",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "story"
+    ],
+    "question": "作者是透過第幾人稱的視角來帶我們看這個故事？這樣的敘述方式你喜歡嗎？為什麼？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T061",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "story"
+    ],
+    "question": "文中有沒有使用比喻、擬人或其他特別的寫法？你覺得這樣寫讓故事多了什麼不同的味道？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T062",
@@ -1421,255 +1277,12 @@ body{overscroll-behavior:none}
       "story",
       "exposition"
     ],
-    "question": "如果只能留下三項最重要的資訊，你會選擇哪三項？為什麼？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "如果要選出一句最能代表這篇內容的句子，你會選哪一句？為什麼？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T063",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story"
-    ],
-    "question": "從人物的言行與選擇來看，你認為他是一個怎麼樣的人？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T064",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story"
-    ],
-    "question": "人物做出某個決定時，可能在意的是什麼事情？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T065",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story"
-    ],
-    "question": "你認為這個人物在故事中扮演什麼重要角色？如果少了他，故事可能會有什麼不同？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T066",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story"
-    ],
-    "question": "故事中的人物與一開始相比，有沒有什麼改變？你怎麼看待這個變化？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T067",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story"
-    ],
-    "question": "如果從人物當時的處境來看，你能理解他為什麼會做出這樣的選擇嗎？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T068",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story"
-    ],
-    "question": "你覺得這個人物最值得注意的特質是什麼？哪些情節讓你這麼認為？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T069",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story"
-    ],
-    "question": "故事中不同人物面對同一件事情時，有什麼不同的反應或做法？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T070",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "exposition"
-    ],
-    "question": "作者介紹的兩種方法、觀點或現象，有哪些相同與不同之處？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T071",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "exposition"
-    ],
-    "question": "這篇文章主要是用什麼方式介紹主題？是直接說明、比較不同事物、解釋因果、解決問題，還是按照時間或步驟來介紹？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T072",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "exposition"
-    ],
-    "question": "如果把文章中的不同段落或小標題放在一起看，你會怎麼整理它們的關係？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T073",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "exposition"
-    ],
-    "question": "作者為什麼要按照這樣的順序介紹內容？這樣安排有什麼好處？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T074",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "文中提到的兩個觀點、事件或概念，有哪些相似與不同的地方？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T075",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "文章中的哪些細節可以連結在一起，讓你對整個主題有更完整的理解？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T076",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story"
-    ],
-    "question": "這個故事帶給你什麼樣的感受？哪些情節、用詞或描述讓你有這種感覺？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T077",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story"
-    ],
-    "question": "作者是透過誰的眼睛來帶我們看這個故事？這樣的敘述方式讓你有什麼不同的感受？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T078",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story"
-    ],
-    "question": "文中有沒有使用比喻、擬人或其他特別的寫法？你覺得這樣寫讓故事多了什麼不同的味道？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T079",
-    "deck": "text",
-    "category": "詮釋整合",
-    "level": "詮釋整合",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "如果要選出一句最能代表這篇內容的句子，你會選哪一句？為什麼？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T080",
     "deck": "text",
     "category": "詮釋整合",
     "level": "詮釋整合",
@@ -1678,13 +1291,11 @@ body{overscroll-behavior:none}
       "exposition"
     ],
     "question": "文中哪個詞語、句子或段落最吸引你？它讓你想到什麼，或帶給你什麼感受？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
-    "id": "T081",
+    "id": "T064",
     "deck": "text",
     "category": "詮釋整合",
     "level": "詮釋整合",
@@ -1693,13 +1304,11 @@ body{overscroll-behavior:none}
       "exposition"
     ],
     "question": "文章中提到的觀念或事情，可以如何運用在我們的日常生活中？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
-    "id": "T082",
+    "id": "T065",
     "deck": "text",
     "category": "比較評估",
     "level": "比較評估",
@@ -1707,13 +1316,11 @@ body{overscroll-behavior:none}
       "story"
     ],
     "question": "故事中發生的事情，在真實世界中有可能發生嗎？為什麼？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
-    "id": "T083",
+    "id": "T066",
     "deck": "text",
     "category": "比較評估",
     "level": "比較評估",
@@ -1721,13 +1328,11 @@ body{overscroll-behavior:none}
       "story"
     ],
     "question": "你覺得人物在故事中的選擇或行為合理嗎？如果換成你，會怎麼做？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
-    "id": "T084",
+    "id": "T067",
     "deck": "text",
     "category": "比較評估",
     "level": "比較評估",
@@ -1735,24 +1340,228 @@ body{overscroll-behavior:none}
       "exposition"
     ],
     "question": "文章中提到的事實或數據，有哪些地方值得進一步查證？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
-    "id": "T085",
+    "id": "T068",
     "deck": "text",
     "category": "比較評估",
     "level": "比較評估",
     "textTypes": [
       "exposition"
     ],
-    "question": "作者提出的說法，是否符合你原本對這個主題的認識？有沒有什麼地方讓你想進一步確認？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "作者提出的說法，是否符合你原本對這個主題的認識？有沒有什麼地方是你不認同的？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T069",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "story",
+      "exposition"
+    ],
+    "question": "文中描述的事情，有沒有可能存在其他不同的解釋？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T070",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "story"
+    ],
+    "question": "故事的結尾有沒有讓你感到意外？作者是怎麼安排前面的情節，讓這個結尾產生效果的？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T071",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "story"
+    ],
+    "question": "如果作者改變故事的順序，或是換一個方式結尾，你覺得整個故事會有什麼不同？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T072",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "story"
+    ],
+    "question": "如果讓你重新為這個故事下一個書名，你會取什麼名字？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T073",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "exposition"
+    ],
+    "question": "你覺得作者為這篇文章取的標題適合嗎？如果讓你重新命名，你會取什麼標題？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T074",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "exposition"
+    ],
+    "question": "文章的副標題有沒有幫助你理解各個段落的內容？你覺得還可以怎麼修改？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T075",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "exposition"
+    ],
+    "question": "作者選擇先介紹這些內容，再介紹後面的資訊，你覺得這樣的安排容易理解嗎？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T076",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "story"
+    ],
+    "question": "故事中有沒有哪個人物的行動或某件事情的緣由、動機或因果關係，讓你覺得交代得不夠清楚？你還想知道什麼？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T077",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "exposition"
+    ],
+    "question": "你認為作者對這個主題的介紹完整嗎？還有哪些重要資訊沒有提到？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T078",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "exposition"
+    ],
+    "question": "文中有沒有哪個地方說得不夠清楚，或者證明有些薄弱的地方？",
+    "hostTip": "希望作者可以提供更多的舉例、證據或解釋，或者自己可以去找尋補充的",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T079",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "exposition"
+    ],
+    "question": "作者提出的理由與例子，足以讓你理解或接受他的說法嗎？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T080",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "exposition"
+    ],
+    "question": "這篇文章有沒有忽略某些重要的事情或不同的觀點？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T081",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "story",
+      "exposition"
+    ],
+    "question": "如果要讓這篇文章的內容更完整，你最希望作者增加哪一部分？為什麼？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T082",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "exposition"
+    ],
+    "question": "從作者選擇的用詞與介紹方式來看，你認為作者對這個主題抱持什麼立場？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T083",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "exposition"
+    ],
+    "question": "如果換成另一個立場不同的人來介紹這個主題，他可能會提出哪些不同的看法？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T084",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "story",
+      "exposition"
+    ],
+    "question": "作者在呈現這件事情時，有沒有特別強調某些觀點，或是比較少提到其他觀點？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T085",
+    "deck": "text",
+    "category": "詮釋整合",
+    "level": "詮釋整合",
+    "textTypes": [
+      "story",
+      "exposition"
+    ],
+    "question": "如果從你的角度來看待這件事情，你有什麼不同的解讀，或可以補充的方向？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T086",
@@ -1763,285 +1572,12 @@ body{overscroll-behavior:none}
       "story",
       "exposition"
     ],
-    "question": "文中描述的事情，有沒有可能存在其他不同的解釋？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "question": "文章中哪一個觀點最能說服你？又有哪個部分讓你想再多想一下？為什麼？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "T087",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "story"
-    ],
-    "question": "故事的結尾有沒有讓你感到意外？作者是怎麼安排前面的情節，讓這個結尾產生效果的？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T088",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "story"
-    ],
-    "question": "如果作者改變故事的順序，或是換一個方式結尾，你覺得整個故事會有什麼不同？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T089",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "story"
-    ],
-    "question": "作者選擇用第一人稱（我）或第三人稱（他／她）來說故事，你覺得這樣安排有什麼好處？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T090",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "story"
-    ],
-    "question": "作者用了哪些特別的寫法，例如比喻、擬人、比較或寓言？你覺得這些寫法有沒有讓故事更有意思？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T091",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "exposition"
-    ],
-    "question": "你覺得作者為這篇文章取的標題適合嗎？如果讓你重新命名，你會取什麼標題？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T092",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "exposition"
-    ],
-    "question": "文章的副標題有沒有幫助你理解各個段落的內容？你覺得還可以怎麼修改？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T093",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "exposition"
-    ],
-    "question": "作者選擇先介紹這些內容，再介紹後面的資訊，你覺得這樣的安排容易理解嗎？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T094",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "作者使用了哪些特別的表達方式，讓你更容易理解或記住文章中的內容？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T095",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "story"
-    ],
-    "question": "故事中有沒有哪個人物的行動或某件事情，讓你覺得交代得不夠清楚？你還想知道什麼？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T096",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "exposition"
-    ],
-    "question": "你認為作者對這個主題的介紹完整嗎？還有哪些重要資訊沒有提到？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T097",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "exposition"
-    ],
-    "question": "文中有沒有哪個地方說得不夠清楚，讓你想請作者再解釋一次？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T098",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "exposition"
-    ],
-    "question": "作者提出的理由與例子，足以讓你理解或接受他的說法嗎？還需要補充什麼？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T099",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "exposition"
-    ],
-    "question": "這篇文章有沒有忽略某些重要的事情或不同的觀點？如果補充進去，會不會讓文章更完整？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T100",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "如果要讓這篇文章的內容更完整，你最希望作者增加哪一部分？為什麼？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T101",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "exposition"
-    ],
-    "question": "從作者選擇的用詞與介紹方式來看，你認為作者對這個主題抱持什麼立場？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T102",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "exposition"
-    ],
-    "question": "如果換成另一個立場不同的人來介紹這個主題，他可能會提出哪些不同的看法？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T103",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "作者在呈現這件事情時，有沒有特別強調某些觀點，或是比較少提到其他觀點？你怎麼看？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T104",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "如果從另一個人的角度來看待這件事情，可能會有什麼不同的解讀？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T105",
-    "deck": "text",
-    "category": "比較評估",
-    "level": "比較評估",
-    "textTypes": [
-      "story",
-      "exposition"
-    ],
-    "question": "文章中哪一個觀點最能說服你？又有哪個部分讓你想再多想一下？為什麼？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
-  },
-  {
-    "id": "T106",
     "deck": "text",
     "category": "比較評估",
     "level": "比較評估",
@@ -2050,13 +1586,11 @@ body{overscroll-behavior:none}
       "exposition"
     ],
     "question": "如果可以向作者提出一個問題，你最想針對文章中的哪個地方發問？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
-    "id": "T107",
+    "id": "T088",
     "deck": "text",
     "category": "比較評估",
     "level": "比較評估",
@@ -2065,13 +1599,11 @@ body{overscroll-behavior:none}
       "exposition"
     ],
     "question": "讀完這篇文章後，有哪些內容是你願意接受的？又有哪些地方你會想保留一點懷疑？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
-    "id": "T108",
+    "id": "T089",
     "deck": "text",
     "category": "比較評估",
     "level": "比較評估",
@@ -2080,10 +1612,21 @@ body{overscroll-behavior:none}
       "exposition"
     ],
     "question": "你認為作者最後提出的結論，真的能從前面的內容得到支持嗎？為什麼？",
-    "followUp": "",
-    "hostTip": "",
-    "sourceStatus": "trial",
-    "auxSource": "missing"
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "T090",
+    "deck": "text",
+    "category": "比較評估",
+    "level": "比較評估",
+    "textTypes": [
+      "story",
+      "exposition"
+    ],
+    "question": "這本書或文章，是直接給你一個答案，還是提供你一個空間讓你思考？",
+    "hostTip": "無",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R001",
@@ -2093,9 +1636,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你是怎麼開始讀這本書的？從第一頁一路讀下來，還是先翻到某個地方？",
     "followUp": "當時是什麼吸引你停在那裡？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R002",
@@ -2105,9 +1646,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果要用一句話跟還沒讀過的人介紹這本書，你會怎麼說？",
     "followUp": "你會特別挑哪個部分來讓對方感受到這本書的魅力？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R003",
@@ -2117,9 +1656,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "讀完之後，你最先想到的是哪一個畫面、人物或句子？",
     "followUp": "為什麼偏偏是它留在你心裡？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R004",
@@ -2129,9 +1666,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "這本書裡，有沒有哪一段讓你忍不住停下來、重讀一次？",
     "followUp": "那一刻你是被打動、被逗笑，還是有點看不懂？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R005",
@@ -2139,11 +1674,9 @@ body{overscroll-behavior:none}
     "category": "定位與提取",
     "level": null,
     "textTypes": [],
-    "question": "如果要挑一句話當作這本書的名片，你會選哪一句？",
-    "followUp": "你覺得這句話最能代表它的哪一面？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "question": "當初是什麼讓你把這本書帶回家或打開它？",
+    "followUp": "是書的封面還是內容吸引了你，還是因為誰的推薦?",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R006",
@@ -2153,9 +1686,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "讀這本書時，有沒有哪個地方讓你想：「咦，原來是這樣！」？",
     "followUp": "你原本以為會怎麼發展？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R007",
@@ -2165,9 +1696,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "這本書裡，你最記得哪個人物、概念或細節？",
     "followUp": "如果朋友問起這個部分，你會怎麼跟他分享？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R008",
@@ -2176,10 +1705,8 @@ body{overscroll-behavior:none}
     "level": null,
     "textTypes": [],
     "question": "有沒有哪一個小細節，當下看起來不起眼，後來卻一直記得？",
-    "followUp": "你覺得它為什麼會留下來？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "followUp": "你覺得為什麼這個細節會讓自己這麼印象深刻?",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R009",
@@ -2189,9 +1716,17 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果只能把書中的一個片段講給朋友聽，你會選哪一段？",
     "followUp": "你會怎麼講，讓朋友也想知道後來發生什麼事？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
+  },
+  {
+    "id": "R101",
+    "deck": "reader",
+    "category": "定位與提取",
+    "level": null,
+    "textTypes": [],
+    "question": "如果把你至今的閱讀歷程畫成一條路，會是平坦、迂迴還是忽然轉彎?",
+    "followUp": "你覺得自己對於這一塊領域，比起以前有沒有更不同的視野?",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R010",
@@ -2201,9 +1736,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "這本書有沒有哪個地方讓你想做記號、畫線或貼書籤？",
     "followUp": "你當時是想提醒未來的自己記得什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R011",
@@ -2213,9 +1746,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果把這本書想成一趟旅程，你覺得它從哪裡出發，又走到了哪裡？",
     "followUp": "旅途中哪個轉彎最讓你印象深刻？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R012",
@@ -2225,9 +1756,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果要替這本書挑一首背景音樂，你會選什麼樣的旋律？",
     "followUp": "這首音樂最像書中的哪一種氣氛？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R013",
@@ -2237,9 +1766,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你覺得這本書最想陪讀者聊的是什麼事？",
     "followUp": "是哪個段落讓你感覺到這件事特別重要？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R014",
@@ -2249,21 +1776,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "讀到一半時，你對這本書的想法有沒有改變？",
     "followUp": "是哪個地方讓你的看法開始轉彎？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
-  },
-  {
-    "id": "R015",
-    "deck": "reader",
-    "category": "理解與整合",
-    "level": null,
-    "textTypes": [],
-    "question": "如果把整本書摺成一張地圖，你會在哪幾個地方畫上記號？",
-    "followUp": "這些地方之間有什麼關係？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R016",
@@ -2271,11 +1784,9 @@ body{overscroll-behavior:none}
     "category": "理解與整合",
     "level": null,
     "textTypes": [],
-    "question": "這本書有沒有一個反覆出現、像暗號一樣的東西？",
+    "question": "這本書有沒有一個反覆出現、像是要植入讀者潛意識一樣的東西？",
     "followUp": "每次它出現時，你的感覺一樣嗎？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R017",
@@ -2285,9 +1796,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果要替這本書選一個天氣，你會選晴天、雨天、起霧，還是別的？",
     "followUp": "這種天氣怎麼對應到你讀書時的感受？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R018",
@@ -2297,9 +1806,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你覺得這本書的節奏像什麼？像散步、搭火車、跑步，還是忽快忽慢？",
     "followUp": "哪個地方讓你覺得節奏特別明顯？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R019",
@@ -2309,9 +1816,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "這本書有沒有讓你同時感受到兩種不太一樣的情緒？",
     "followUp": "是哪兩種情緒一起出現？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R020",
@@ -2321,9 +1826,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果把這本書分成幾個章節的「季節」，你會怎麼分？",
     "followUp": "你覺得哪個部分像春天、夏天、秋天或冬天？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R021",
@@ -2333,9 +1836,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你覺得書名和內容合得來嗎？",
     "followUp": "讀完之後，如果讓你重新取名，你會取什麼名字？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R022",
@@ -2343,11 +1844,9 @@ body{overscroll-behavior:none}
     "category": "理解與整合",
     "level": null,
     "textTypes": [],
-    "question": "如果要替這本書挑一種味道，你會想到甜、酸、苦、辣，還是某種說不出的味道？",
-    "followUp": "這個味道最像書中的哪個部分？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "question": "如果要替這本書挑一種顏色，你會選什麼？這個顏色對你代表什麼?",
+    "followUp": "同樣的顏色，每個人的感受都一樣嗎?",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R023",
@@ -2356,10 +1855,8 @@ body{overscroll-behavior:none}
     "level": null,
     "textTypes": [],
     "question": "這本書裡有沒有一個主題，讓不同段落像拼圖一樣慢慢拼在一起？",
-    "followUp": "拼到最後，你看見了什麼圖案？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "followUp": "拼到哪個段落的時候，你看見了故事的全貌？",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R024",
@@ -2369,9 +1866,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果要向朋友推薦這本書，你會先提醒他：「這本書很適合……」？",
     "followUp": "你覺得什麼樣的人可能會特別喜歡它？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R025",
@@ -2379,11 +1874,9 @@ body{overscroll-behavior:none}
     "category": "理解與整合",
     "level": null,
     "textTypes": [],
-    "question": "讀完之後，你覺得這本書最特別的地方是什麼？",
-    "followUp": "如果少了這個特色，你覺得它會變成一本怎樣的書？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "question": "讀完之後，你會用哪個形容詞形容這本書？",
+    "followUp": "一樣的形容詞，會不會同時有正面或負面的解讀?",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R026",
@@ -2393,21 +1886,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你覺得故事裡哪個角色最有「沒說出口的心事」？",
     "followUp": "從哪些話、表情或行動讓你這樣猜？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
-  },
-  {
-    "id": "R027",
-    "deck": "reader",
-    "category": "推論與解釋",
-    "level": null,
-    "textTypes": [],
-    "question": "如果這本書裡有一扇沒被打開的門，你猜門後面會是什麼？",
-    "followUp": "你是從哪些線索想到這個答案的？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R028",
@@ -2417,9 +1896,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你覺得作者為什麼要把這件事安排在這個時候發生？",
     "followUp": "如果提前或延後，故事的感覺會有什麼不同？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R029",
@@ -2429,33 +1906,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "書裡有沒有哪個人物做了一件你一開始不懂、後來慢慢理解的事？",
     "followUp": "是什麼讓你改變了對他的看法？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
-  },
-  {
-    "id": "R030",
-    "deck": "reader",
-    "category": "推論與解釋",
-    "level": null,
-    "textTypes": [],
-    "question": "如果把書中某個角色的沉默翻譯成一句話，你覺得他心裡會說什麼？",
-    "followUp": "你覺得他為什麼沒有直接說出來？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
-  },
-  {
-    "id": "R031",
-    "deck": "reader",
-    "category": "推論與解釋",
-    "level": null,
-    "textTypes": [],
-    "question": "你覺得這本書裡，誰最可能在背後悄悄改變了事情？",
-    "followUp": "有哪些小線索讓你懷疑是他？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R032",
@@ -2465,9 +1916,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "有沒有哪個地方讓你覺得作者好像在暗示什麼，卻沒有明講？",
     "followUp": "你會怎麼解讀這個暗示？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R033",
@@ -2477,9 +1926,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果故事中的一件小事沒有發生，後面可能會變成什麼樣子？",
     "followUp": "你覺得哪個改變會最有影響？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R034",
@@ -2489,9 +1936,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你覺得哪個人物其實比自己表現出來的更勇敢／害怕／孤單？",
     "followUp": "他有哪些地方讓你有這種感覺？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R035",
@@ -2501,9 +1946,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果把書中的某個決定放到今天，你猜這個人還會做出一樣的選擇嗎？",
     "followUp": "現在的環境或生活方式可能改變什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R036",
@@ -2513,21 +1956,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "讀到結尾時，你有沒有重新理解前面某個細節？",
     "followUp": "現在回頭看，那個細節像不像作者留下的小線索？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
-  },
-  {
-    "id": "R037",
-    "deck": "reader",
-    "category": "推論與解釋",
-    "level": null,
-    "textTypes": [],
-    "question": "如果你是故事裡的一位旁觀者，你覺得自己最早會察覺到什麼？",
-    "followUp": "你可能會錯過什麼重要的訊息？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R038",
@@ -2537,21 +1966,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你覺得書裡哪個角色最了解自己？哪個角色最不了解自己？",
     "followUp": "你是從哪些表現看出來的？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
-  },
-  {
-    "id": "R039",
-    "deck": "reader",
-    "category": "推論與解釋",
-    "level": null,
-    "textTypes": [],
-    "question": "如果這本書有一個隱藏的副標題，你猜會是什麼？",
-    "followUp": "這個副標題想點出哪個不那麼明顯的意思？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R040",
@@ -2561,9 +1976,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你覺得這本書裡的巧合真的只是巧合嗎？",
     "followUp": "如果不是，你會怎麼解釋它？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R041",
@@ -2571,11 +1984,9 @@ body{overscroll-behavior:none}
     "category": "推論與解釋",
     "level": null,
     "textTypes": [],
-    "question": "哪個人物最可能在故事結束後，繼續過著讓你意外的生活？",
+    "question": "故事結束後，你想像主角(或某個角色)過著怎樣的生活？",
     "followUp": "你想像他接下來會怎麼走下去？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R042",
@@ -2583,11 +1994,9 @@ body{overscroll-behavior:none}
     "category": "推論與解釋",
     "level": null,
     "textTypes": [],
-    "question": "如果把書中的一個物件當成線索，你會選哪個？",
+    "question": "如果把書中的一個物件當成最重要的關鍵物品，你會選哪個？",
     "followUp": "它可能象徵或暗示了什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R043",
@@ -2597,9 +2006,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你覺得作者最希望讀者在哪個地方停一下、想一想？",
     "followUp": "那個地方有什麼值得多想一層的地方？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R044",
@@ -2609,9 +2016,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果要猜作者寫這本書時最在意的問題，你會猜什麼？",
     "followUp": "書裡有哪些地方讓你有這個猜想？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R045",
@@ -2621,9 +2026,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你覺得書中有沒有一個人物，表面上在追求一件事，心裡其實想要另一件事？",
     "followUp": "你猜他真正想要的是什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R046",
@@ -2633,9 +2036,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你喜歡這本書的結局嗎？如果可以改寫，你希望它變成什麼樣子？",
     "followUp": "你希望改變的是結果、人物的選擇，還是最後留下的感覺？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R047",
@@ -2645,9 +2046,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果可以請作者喝杯咖啡，你最想問他哪一個問題？",
     "followUp": "你希望他回答哪一件你讀完還放不下的事？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R048",
@@ -2657,9 +2056,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "這本書有沒有哪個地方讓你不太買單，或忍不住想反駁？",
     "followUp": "你會怎麼用自己的經驗或書中的線索說明？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R049",
@@ -2669,9 +2066,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果要替這本書打分數，你會給幾分？",
     "followUp": "哪個部分讓你加分？又有沒有什麼讓你扣分？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R050",
@@ -2681,9 +2076,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你喜歡作者說故事／說明事情的方式嗎？",
     "followUp": "如果換成另一種寫法，你覺得會更好，還是少了味道？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R051",
@@ -2691,11 +2084,9 @@ body{overscroll-behavior:none}
     "category": "評估與批判",
     "level": null,
     "textTypes": [],
-    "question": "書裡有沒有哪個決定讓你很想對角色喊：「等一下，你確定嗎？」",
-    "followUp": "如果你能提醒他一句話，你會說什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "question": "你覺得故事有沒有刻意讓我們先誤解某個人?",
+    "followUp": "作者故意這麼塑造它的形象，你覺得是作者本身的偏好，還是為了推進情節?",
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R052",
@@ -2705,9 +2096,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果你能安排一個有力的新角色來扭轉故事，你會設計成什麼樣的人？",
     "followUp": "你會把他放在哪個橋段登場？他會改變什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R053",
@@ -2717,9 +2106,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你覺得這本書有沒有把某個人或某件事寫得太簡單了？",
     "followUp": "你希望作者再多寫出哪一面？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R054",
@@ -2729,9 +2116,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果把這本書推薦給朋友，你會先說它最棒的地方，還是先提醒一個可能不適合他的地方？",
     "followUp": "你覺得什麼樣的讀者會喜歡／不喜歡它？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R055",
@@ -2741,9 +2126,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你覺得書中的哪個人物最值得被理解，但不一定值得被原諒？",
     "followUp": "你會怎麼區分「理解他」和「認同他」？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R056",
@@ -2753,9 +2136,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "這本書有沒有哪個觀點讓你想點頭，卻又覺得不能完全同意？",
     "followUp": "你會在哪個地方補上一個但書？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R057",
@@ -2765,9 +2146,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果你是編輯，你會請作者多寫一段、刪掉一段，還是把某段換個位置？",
     "followUp": "你會怎麼解釋這個調整？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R058",
@@ -2777,9 +2156,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你覺得這本書最有說服力的地方在哪裡？",
     "followUp": "如果有人不認同，你會拿哪個例子和他聊聊？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R059",
@@ -2789,9 +2166,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "書中有沒有哪個人物被你低估了，或被故事裡其他人低估了？",
     "followUp": "你覺得他其實有什麼被忽略的能力或心意？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R060",
@@ -2801,9 +2176,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你覺得這本書對某個問題的答案太快了嗎？",
     "followUp": "如果讓它多停留一會兒，你希望它再探索什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R061",
@@ -2813,9 +2186,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果把這本書拍成電影，你最怕哪個部分被改掉？",
     "followUp": "那個部分為什麼對你這麼重要？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R062",
@@ -2825,9 +2196,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果只能保留書中的三分之二，你會留下什麼、捨去什麼？",
     "followUp": "你會用什麼標準做這個選擇？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R063",
@@ -2837,9 +2206,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "你覺得書中的人物有沒有被公平對待？",
     "followUp": "如果讓另一個角色來講述同一件事，故事會不會不一樣？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R064",
@@ -2849,9 +2216,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "這本書有沒有哪個地方讓你覺得「寫得太剛好」或「刻意得有點明顯」？",
     "followUp": "你覺得這樣安排有效，還是反而讓你出戲？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R065",
@@ -2861,9 +2226,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果你可以和作者交換一天工作，你會想替他完成哪一部分？",
     "followUp": "你覺得自己會保留他的做法，還是試試不同的選擇？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R066",
@@ -2873,9 +2236,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "這本書讓你想到自己生活中的哪一個小片段？",
     "followUp": "那個片段和書裡有什麼相似或不同？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R067",
@@ -2885,33 +2246,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "讀這本書時，有沒有哪句話像是在對現在的你說？",
     "followUp": "如果把它寫在便利貼上，你會貼在哪裡？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
-  },
-  {
-    "id": "R068",
-    "deck": "reader",
-    "category": "反思與連結",
-    "level": null,
-    "textTypes": [],
-    "question": "如果要給這本書一個顏色，你會選什麼顏色？",
-    "followUp": "這個顏色對你而言代表什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
-  },
-  {
-    "id": "R069",
-    "deck": "reader",
-    "category": "反思與連結",
-    "level": null,
-    "textTypes": [],
-    "question": "這本書讓你想起哪一個人？",
-    "followUp": "如果你把這本書介紹給他，你覺得他會有什麼反應？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R070",
@@ -2921,9 +2256,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "讀完之後，你有沒有對某件原本很熟悉的事，多看見一個角度？",
     "followUp": "你覺得這個新角度會不會改變你之後的想法？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R071",
@@ -2933,9 +2266,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果這本書是一個可以見面的朋友，你覺得他會是怎樣的人？",
     "followUp": "你們會聊得來嗎？為什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R072",
@@ -2945,9 +2276,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "書裡有沒有一個選擇，是你在生活中也可能遇到的？",
     "followUp": "如果換成你，你覺得自己會怎麼做？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R073",
@@ -2957,9 +2286,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "這本書讓你更理解哪一種人或哪一種處境？",
     "followUp": "你以前對這件事的想法是什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R074",
@@ -2969,9 +2296,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果把這本書送給某個人，你最想送給誰？",
     "followUp": "你希望他讀完後，心裡多出什麼想法或感受？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R075",
@@ -2981,21 +2306,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "這本書有沒有讓你想起一段自己曾經走過的路？",
     "followUp": "現在回頭看，你會怎麼理解那段經驗？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
-  },
-  {
-    "id": "R076",
-    "deck": "reader",
-    "category": "反思與連結",
-    "level": null,
-    "textTypes": [],
-    "question": "如果這本書可以送你一份小禮物，你希望它送什麼？",
-    "followUp": "你覺得這份禮物會在生活的哪個時刻派上用場？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R077",
@@ -3005,9 +2316,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "讀完這本書，你最想保留哪一種感覺？",
     "followUp": "你可以用什麼方式，讓這個感覺多留一會兒？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R078",
@@ -3017,9 +2326,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "有沒有哪個角色讓你覺得「我好像懂你」？",
     "followUp": "你們相似的地方是什麼？不同的地方又是什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R079",
@@ -3029,9 +2336,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果這本書在你人生的另一個時期才讀，你猜感受會不一樣嗎？",
     "followUp": "你覺得現在的自己特別看見了什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R080",
@@ -3041,21 +2346,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "這本書有沒有讓你重新想起一個曾經相信、現在又開始思考的事情？",
     "followUp": "你現在會怎麼跟以前的自己聊這件事？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
-  },
-  {
-    "id": "R081",
-    "deck": "reader",
-    "category": "反思與連結",
-    "level": null,
-    "textTypes": [],
-    "question": "如果你能把讀這本書時的一個心情裝進瓶子裡保存，你會保存哪個心情？",
-    "followUp": "你想在什麼時候重新打開這個瓶子？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R082",
@@ -3065,9 +2356,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "這本書讓你對哪件事多了一點好奇？",
     "followUp": "如果想繼續探索，你下一步會想看、問或做什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R083",
@@ -3077,9 +2366,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "讀完之後，你最想和誰聊聊這本書？",
     "followUp": "你最想聽聽對方對哪個部分的看法？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R084",
@@ -3089,21 +2376,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果你可以把書裡的一句話送給一年前的自己，你會選哪一句？",
     "followUp": "你希望那時候的自己聽見什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
-  },
-  {
-    "id": "R085",
-    "deck": "reader",
-    "category": "反思與連結",
-    "level": null,
-    "textTypes": [],
-    "question": "這本書有沒有讓你對某個人少了一點急著下判斷的心情？",
-    "followUp": "你覺得自己多理解了什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R086",
@@ -3113,9 +2386,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果把這本書的結尾想成一個標點符號，你會選問號、驚嘆號、句號，還是刪節號？",
     "followUp": "這個標點最能說出你讀完時的什麼感覺？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R087",
@@ -3125,9 +2396,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果要替這本書設計封面，你會放上什麼畫面、顏色或物件？",
     "followUp": "你希望讀者第一眼感受到什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R088",
@@ -3137,9 +2406,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果這本書可以多出一章，你希望那一章寫什麼？",
     "followUp": "你會把它放在原本的哪個位置？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R089",
@@ -3149,9 +2416,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果讓你替這本書寫一句封底文案，你會怎麼寫？",
     "followUp": "你會想吸引哪一種讀者拿起它？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R090",
@@ -3161,9 +2426,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果這本書有續集，你最想知道哪件事後來怎麼了？",
     "followUp": "你希望續集延續原本的氣氛，還是帶來新的轉折？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R091",
@@ -3173,9 +2436,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果要用三個詞形容這本書，你會選哪三個？",
     "followUp": "哪一個詞最重要？如果只能留一個呢？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R092",
@@ -3185,9 +2446,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果這本書是一間房子，你覺得裡面會有什麼房間？",
     "followUp": "哪個房間最值得待久一點？哪個房間你可能會想快點離開？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R093",
@@ -3197,9 +2456,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果你可以把書中的一個場景變成展覽，你會展出哪一幕？",
     "followUp": "你會怎麼布置，讓別人也感受到它的意思？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R094",
@@ -3207,11 +2464,9 @@ body{overscroll-behavior:none}
     "category": "綜整與延伸",
     "level": null,
     "textTypes": [],
-    "question": "如果這本書是一道菜，你會怎麼命名它？",
+    "question": "如果這本書是一道菜，會是什麼？",
     "followUp": "裡面有哪些材料，分別像書中的哪些元素？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R095",
@@ -3221,9 +2476,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果你可以把書裡的一個角色請到讀書會現場，你最想邀請誰？",
     "followUp": "你最想當面問他什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R096",
@@ -3233,9 +2486,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果讓你為這本書加上一個「閱讀前提醒」，你會提醒大家什麼？",
     "followUp": "你希望大家帶著什麼心情開始讀？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R097",
@@ -3245,9 +2496,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果要把這本書推薦給十年後的自己，你會留下什麼話？",
     "followUp": "你希望未來的自己讀完後，記得現在的什麼？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R098",
@@ -3257,9 +2506,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果你能讓書中的兩個人物坐下來好好聊一次，你會安排誰和誰？",
     "followUp": "你希望他們終於說清楚哪件事？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R099",
@@ -3269,9 +2516,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "如果這本書有一個隱藏彩蛋，你希望它是什麼？",
     "followUp": "你會把彩蛋藏在哪個地方？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   },
   {
     "id": "R100",
@@ -3281,9 +2526,7 @@ body{overscroll-behavior:none}
     "textTypes": [],
     "question": "讀完這本書後，你最想把哪個問題帶出書頁，繼續和大家聊？",
     "followUp": "為什麼這個問題值得帶進我們自己的生活？",
-    "hostTip": "先讓每個人自由分享，不急著找標準答案；可以接著問「你怎麼想到的？」或邀請其他人補充。不同感受都可以成立。",
-    "sourceStatus": "trial",
-    "auxSource": "trial"
+    "sourceStatus": "reviewed"
   }
 ]
 </script>
@@ -3643,7 +2886,10 @@ function setDefault(){
   syncSettings();
 }
 function label(q){return q.deck==="reader"?("閱讀經驗"+(q.category==="閱讀經驗"?"":" · "+q.category)):"文本理解 · "+q.level+(q.textTypes.length===1?" · "+genreNames[q.textTypes[0]]:"");}
-function source(q){return q.sourceStatus==="trial"?"試用版題目 · 僅供參考":q.sourceStatus==="demo"?"示範題目 · 未經專家審核":q.sourceStatus==="reviewed"?"正式題庫 · 已審核":"題目來源未標示";}
+function source(q){return q.sourceStatus==="reviewed"?"正式題庫 · 已審核":"題目來源未標示";}
+function supportLabel(q){return q.deck==="text"?"主持人提示":"延伸追問";}
+function supportText(q){return q?.deck==="text"?q.hostTip:q?.followUp;}
+function hasSupport(q){const value=(supportText(q)||"").trim();return Boolean(value&&value!=="無");}
 function clearRound(){
   clearTimeout(choiceTimer);choiceTimer=0;choosing=false;
   $("tray-history").open=false;
@@ -3758,7 +3004,7 @@ function buildBatchCards(container,cards){
     const tag=document.createElement("span");tag.className="batch-label";tag.textContent=label(q);
     const main=document.createElement("span");main.className="batch-text";main.textContent=q.question;
     const foot=document.createElement("span");foot.className="batch-hint";
-    foot.textContent="查看提示";
+    foot.textContent=hasSupport(q)?"查看"+supportLabel(q):"查看題目";
     el.append(tag,main,foot);
     el.addEventListener("click",()=>openQuestion(q));
     container.append(el);
@@ -3779,22 +3025,25 @@ function openQuestion(q){
   $("question-text").textContent=q.question;
   $("question-source").textContent=source(q);
   $("question-number").textContent=q.id;
-  $("follow-up").textContent=q.followUp||"本題未提供延伸追問。";
-  $("host-tip").textContent=q.hostTip||"本題未提供主持人提示。";
-  $("aux-source").textContent=q.auxSource==="trial"?"舊版題庫輔助內容 · 非最終審核":q.auxSource==="missing"?"舊版文本題庫未提供輔助內容":q.auxSource==="demo"?"示範輔助內容 · 未經專家審核":q.auxSource==="reviewed"?"人工審核輔助內容":q.auxSource==="generated"?"系統預先產生 · 未經專家審核":"輔助內容來源未標示";
+  $("support-title").textContent=supportLabel(q);
+  $("support-text").textContent=hasSupport(q)?supportText(q):"";
   $("next").textContent=activeBatch.length>1?"返回本輪問題":!activeBatch.length?"返回抽牌":activeBatch[0].id!==q.id?"返回本輪問題":nextLabel();
   flipped=false;syncFace(false);progress();updateTray();$("question-text").focus({preventScroll:true});
   keepTableVisible();
 }
 function syncFace(animate=true){
+  const canFlip=hasSupport(current);
+  if(!canFlip)flipped=false;
+  $("flip").hidden=!canFlip;
+  $("question-card").dataset.hasSupport=String(canFlip);
   $("question-front").hidden=flipped;$("question-back").hidden=!flipped;
   $("question-card").setAttribute("aria-labelledby",flipped?"question-back":"question-text");
-  $("flip").textContent=flipped?"翻回核心問題":"翻面查看提示";
+  $("flip").textContent=flipped?"翻回核心問題":"翻面查看"+supportLabel(current);
   $("flip").setAttribute("aria-expanded",String(flipped));
   $("question-card").classList.remove("flipping");
   if(animate&&motionOK()){void $("question-card").offsetWidth;$("question-card").classList.add("flipping");}
 }
-function flipCard(){if(!current)return;flipped=!flipped;syncFace();}
+function flipCard(){if(!current||!hasSupport(current))return;flipped=!flipped;syncFace();}
 function advance(){
   if(choosing||!roundActive)return;
   if(endOutcome()){finishRound();return;}
